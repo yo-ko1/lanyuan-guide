@@ -1,12 +1,15 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "date": "2026-12-22",
   "notes": [
-    "「数据与设置」新增检查更新与启动时自动检查开关；有新版本时在总览顶部提示。",
-    "只提示，不自动下载或安装；下载新版安装包覆盖安装即可，个人记录会保留。",
-    "更新清单来自公开仓库（GitHub + jsDelivr 备用源），不会上传你的档案、收藏或记录。"
+    "新增国内镜像下载源（gh-proxy.org 加速）：新版本安装包和免安装版都提供国内镜像入口，下载更快。",
+    "总览新版提示与数据页优先使用国内镜像下载，同时保留 GitHub 安装包、GitHub 免安装版和发布页作为备用链接。",
+    "更新清单新增 gh-proxy.org 国内镜像备用源；仍然只读公开清单、只提示不自动下载安装、不上传你的个人记录。"
   ],
   "download": "https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-setup.exe",
+  "download_mirror": "https://gh-proxy.org/https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-setup.exe",
   "download_page": "https://github.com/yo-ko1/lanyuan-guide/releases/latest",
-  "portable": "https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-portable.zip"
+  "portable": "https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-portable.zip",
+  "portable_mirror": "https://gh-proxy.org/https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-portable.zip",
+  "mirror_name": "gh-proxy.org"
 }

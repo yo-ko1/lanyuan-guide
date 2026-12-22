@@ -16,16 +16,20 @@ jobs:
 
       - name: Download packaged assets
         env:
-          SETUP_ZIP_URL: https://litter.catbox.moe/idyh0j.zip
-          PORTABLE_URL: https://litter.catbox.moe/0bxth8.zip
+          # 临时中转（qu.ax 直链，约 30 天有效；下载需浏览器 UA 与 Referer），过期后替换为新上传的中转地址
+          SETUP_ZIP_URL: https://qu.ax/x/2ZEJS.zip
+          SETUP_ZIP_REFERER: https://qu.ax/2ZEJS
+          PORTABLE_URL: https://qu.ax/x/Prbfx.zip
+          PORTABLE_REFERER: https://qu.ax/Prbfx
+          DL_UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36
         run: |
           set -euo pipefail
-          mkdir -p out
-          curl -fL --retry 3 --retry-delay 3 --max-time 240 -o out/lanyuan-guide-portable.zip "$PORTABLE_URL"
-          curl -fL --retry 3 --retry-delay 3 --max-time 240 -o out/setup-wrap.zip "$SETUP_ZIP_URL"
-          unzip -q out/setup-wrap.zip -d out/setup
+          mkdir -p out/setup
+          curl -fL --retry 3 --retry-delay 3 --max-time 300 -A "$DL_UA" -e "$PORTABLE_REFERER" -o out/lanyuan-guide-portable.zip "$PORTABLE_URL"
+          curl -fL --retry 3 --retry-delay 3 --max-time 300 -A "$DL_UA" -e "$SETUP_ZIP_REFERER" -o out/setup/setup-wrap.zip "$SETUP_ZIP_URL"
+          unzip -q out/setup/setup-wrap.zip -d out/setup
           mv out/setup/lanyuan-guide-setup.exe out/lanyuan-guide-setup.exe
-          rm -rf out/setup out/setup-wrap.zip
+          rm -rf out/setup
           ls -lh out
           test "$(stat -c%s out/lanyuan-guide-setup.exe)" -gt 20000000
           test "$(stat -c%s out/lanyuan-guide-portable.zip)" -gt 20000000
@@ -43,7 +47,7 @@ jobs:
           m = json.loads(Path('latest.json').read_text(encoding='utf-8'))
           lines = [f"蓝原攻略助手 v{m['version']}（{m.get('date','')}）", "", "## 更新内容"]
           lines += [f"- {n}" for n in m.get('notes', [])]
-          lines += ["", "## 下载", "- 安装包：`lanyuan-guide-setup.exe`（Windows 10/11，覆盖安装保留个人记录）", "- 免安装版：`lanyuan-guide-portable.zip`（解压后双击 `蓝原攻略助手.exe`）", "", "本工具为非官方玩家攻略助手，请以游戏内实机为准。"]
+          lines += ["", "## 下载", "- 安装包：`lanyuan-guide-setup.exe`（Windows 10/11，覆盖安装保留个人记录）", "- 免安装版：`lanyuan-guide-portable.zip`（解压后双击 `蓝原攻略助手.exe`）", "- 国内镜像：程序内「版本更新」已内置 gh-proxy.org 国内镜像下载入口，速度更快。", "", "本工具为非官方玩家攻略助手，请以游戏内实机为准。"]
           Path('release_notes.md').write_text("\n".join(lines) + "\n", encoding='utf-8')
           PY
           if gh release view "$tag" >/dev/null 2>&1; then
