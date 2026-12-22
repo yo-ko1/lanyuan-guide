@@ -19,9 +19,9 @@ jobs:
 
       - name: Sync guide content snapshot
         env:
-          GUIDE_ZIP_URL: https://qu.ax/x/Ytsp2.zip
-          GUIDE_ZIP_REFERER: https://qu.ax/Ytsp2
-          GUIDE_SHA256: a5937f420e48e5b7d7c2b0e2e117737f151d4e8eab7a2c46b4e32c7d1cc0d5ab
+          GUIDE_ZIP_URL: https://qu.ax/x/KMV57.zip
+          GUIDE_ZIP_REFERER: https://qu.ax/KMV57
+          GUIDE_SHA256: 03d1fb363860e21c2bf8df7c5659ba9e0f231a0feff96392afea4cc9ac1d665a
           DL_UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36
         run: |
           set -euo pipefail
@@ -47,10 +47,10 @@ jobs:
       - name: Download packaged assets
         env:
           # 临时中转（qu.ax 直链，约 30 天有效；下载需浏览器 UA 与 Referer），过期后替换为新上传的中转地址
-          SETUP_ZIP_URL: https://qu.ax/x/c8sq7.zip
-          SETUP_ZIP_REFERER: https://qu.ax/c8sq7
-          PORTABLE_URL: https://qu.ax/x/VMEjc.zip
-          PORTABLE_REFERER: https://qu.ax/VMEjc
+          SETUP_ZIP_URL: https://qu.ax/x/v8DHl.zip
+          SETUP_ZIP_REFERER: https://qu.ax/v8DHl
+          PORTABLE_URL: https://qu.ax/x/FaEBu.zip
+          PORTABLE_REFERER: https://qu.ax/FaEBu
           DL_UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36
         run: |
           set -euo pipefail
@@ -77,7 +77,7 @@ jobs:
           m = json.loads(Path('latest.json').read_text(encoding='utf-8'))
           lines = [f"蓝原攻略助手 v{m['version']}（{m.get('date','')}）", "", "## 更新内容"]
           lines += [f"- {n}" for n in m.get('notes', [])]
-          lines += ["", "## 下载", "- 安装包：`lanyuan-guide-setup.exe`（Windows 10/11，覆盖安装保留个人记录）", "- 免安装版：`lanyuan-guide-portable.zip`（解压后双击 `蓝原攻略助手.exe`）", "- 国内镜像：程序内「版本更新」已内置 gh-proxy.org 国内镜像下载入口，速度更快。", "- 攻略内容热更新：启动时自动检查 `content.json`，一键更新攻略数据，无需重装程序。", "", "本工具为非官方玩家攻略助手，请以游戏内实机为准。"]
+          lines += ["", "## 下载", "- 安装包：`lanyuan-guide-setup.exe`（Windows 10/11，覆盖安装保留个人记录）", "- 免安装版：`lanyuan-guide-portable.zip`（解压后双击 `蓝原攻略助手.exe`）", "- 国内镜像：程序内「版本更新」已内置 gh-proxy.org 国内镜像下载入口，速度更快。", "- 攻略内容热更新：启动时自动检查 `content.json`，一键更新攻略数据，无需重装程序。", "", "本工具为非官方玩家攻略助手，请以游戏内实际表现为准。"]
           Path('release_notes.md').write_text("\n".join(lines) + "\n", encoding='utf-8')
           PY
           if gh release view "$tag" >/dev/null 2>&1; then

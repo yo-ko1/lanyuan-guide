@@ -1,10 +1,10 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "date": "2026-12-22",
   "notes": [
-    "新增攻略内容热更新：启动时自动检查攻略内容版本，总览顶部提示，数据与设置页可查看说明并一键更新攻略内容。",
-    "无需重装程序即可更新角色、配队、兑换码等攻略数据；更新自动校验文件大小与 SHA-256，旧版备份为 data/guide.prev.json，不动个人档案、收藏与行动清单。",
-    "内容清单优先走 gh-proxy.org 国内镜像，GitHub raw 与 jsDelivr 备用；断网不影响离线使用。"
+    "新增「抽卡与保底规划」：按公测官方观测规则计算硬保底距离、资源内出货概率、平均期望与常见分位，支持角色池与灵子池。",
+    "支持记录抽卡（出五星自动清零、可撤销）、恒常 50/250 抽自选进度与恒序 80 抽保底进度；结合个人指导档案给出下池 / 攒抽 / 止损线建议。",
+    "攻略内容清单同步到 1.4.0；已安装 v1.3.0 的用户仍可热更新攻略数据，安装 v1.4.0 后可使用新的抽卡规划页面。"
   ],
   "download": "https://gh-proxy.org/https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-setup.exe",
   "download_mirror": "https://gh-proxy.org/https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-setup.exe",
