@@ -1,12 +1,12 @@
 {
-  "contentVersion": "1.4.0",
+  "contentVersion": "1.5.0",
   "date": "2026-12-22",
   "notes": [
-    "攻略内容同步到 v1.4.0：更新日志加入抽卡与保底规划模块说明。",
-    "角色、配队、奇波、探索与兑换码数据与 v1.3.0 一致；抽卡规划功能需安装 v1.4.0 程序。"
+    "攻略内容同步到 v1.5.0：新增 events 活动数据（5 个活动与官方公告链接）。",
+    "活动日历与提醒功能需安装 v1.5.0 程序；已安装旧版的用户仍可热更新攻略数据。"
   ],
-  "size": 359168,
-  "sha256": "03d1fb363860e21c2bf8df7c5659ba9e0f231a0feff96392afea4cc9ac1d665a",
+  "size": 364193,
+  "sha256": "95579faf68fb938d7fef1b2c57fdbd98f3aa716b45eeb310e2e25d1e3f82b9ef",
   "download": "https://gh-proxy.org/https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/content/guide.json",
   "download_mirror": "https://gh-proxy.org/https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/content/guide.json",
   "download_github": "https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/content/guide.json"

@@ -1,10 +1,10 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "date": "2026-12-22",
   "notes": [
-    "新增「抽卡与保底规划」：按公测官方观测规则计算硬保底距离、资源内出货概率、平均期望与常见分位，支持角色池与灵子池。",
-    "支持记录抽卡（出五星自动清零、可撤销）、恒常 50/250 抽自选进度与恒序 80 抽保底进度；结合个人指导档案给出下池 / 攒抽 / 止损线建议。",
-    "攻略内容清单同步到 1.4.0；已安装 v1.3.0 的用户仍可热更新攻略数据，安装 v1.4.0 后可使用新的抽卡规划页面。"
+    "新增「活动日历与提醒」：月历展示卡池、版本活动、网页活动与福利到期日，活动卡片带倒计时、时间进度条与关键提示。",
+    "支持一键订阅活动提醒（结束前 3 天 / 24 小时 / 2 小时在总览提示，可选浏览器桌面通知），也可添加个人倒计时提醒；活动数据随攻略内容热更新。",
+    "内置本期活动：胧月绮影（源千代 UP）与祖灵战歌均至 2027-01-05 03:59，奇波营地大作战与渠道兑换码至 2026-12-31 23:59。"
   ],
   "download": "https://gh-proxy.org/https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-setup.exe",
   "download_mirror": "https://gh-proxy.org/https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-setup.exe",
