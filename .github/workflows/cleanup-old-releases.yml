@@ -1,0 +1,31 @@
+name: cleanup-old-releases
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cleanup-old-releases.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete all releases except v1.8.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tags=$(gh release list -R "$REPO" --limit 100 --json tagName -q '.[].tagName')
+          echo "Existing releases: $tags"
+          for tag in $tags; do
+            if [ -n "$tag" ] && [ "$tag" != "v1.8.0" ]; then
+              echo "Deleting release and tag: $tag"
+              gh release delete "$tag" -R "$REPO" --cleanup-tag --yes
+            fi
+          done
+          echo "Remaining releases:"
+          gh release list -R "$REPO" --limit 100
