@@ -1,12 +1,12 @@
 {
-  "contentVersion": "1.7.0",
-  "date": "2026-12-22",
+  "contentVersion": "1.8.0",
+  "date": "2026-12-23",
   "notes": [
-    "攻略内容同步到 v1.7.0：更新日志加入方案分享卡片模块说明。",
-    "角色、配队、奇波、活动与兑换码数据与 v1.6.0 一致；分享卡片功能需安装 v1.7.0 程序。"
+    "攻略内容同步到 v1.8.0：更新日志加入来源追溯与内容纠错模块说明。",
+    "角色、配队、奇波、活动与兑换码数据与 v1.7.0 一致；来源追溯与内容纠错功能需安装 v1.8.0 程序。"
   ],
-  "size": 365818,
-  "sha256": "4d0158e19f4d571c26facc61f4917bfed08d617351a880a45c6a6848cc88b261",
+  "size": 366582,
+  "sha256": "2732883c6f0edb10290a4c47e0a0f92b0ae193575792262155916a5b0a2a2d7d",
   "download": "https://gh-proxy.org/https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/content/guide.json",
   "download_mirror": "https://gh-proxy.org/https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/content/guide.json",
   "download_github": "https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/content/guide.json"
