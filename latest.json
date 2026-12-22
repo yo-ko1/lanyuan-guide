@@ -1,10 +1,10 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "date": "2026-12-22",
   "notes": [
-    "新增「深渊双队与养成模拟」：一队 / 二队选择后自动检查重复角色，一键换替补或换队，汇总职能与元素覆盖并给出 0-100 综合就绪度。",
-    "养成模拟：为两队 6 名角色调整等级、武器、技能、灵子投入，支持开荒期 / 成长期 / 毕业期基准一键填入，实时显示养成度、短板与角色养成优先度。",
-    "支持交换两队与复制完整方案；模拟配置自动保存并随备份导出导入，攻略内容同步到 1.6.0。"
+    "新增「方案分享卡片」：个人方案 / 抽卡规划 / 深渊双队 / 攻略总览 4 种类型一键生成 1080×1350 图片，支持 4 套主题、自定义署名、昵称开关，可下载 PNG、复制图片或复制文案。",
+    "分享卡片全部在本机 Canvas 绘制、不上传数据，修改档案或配置后点「重新生成卡片」即可同步；手机局域网页面也能长按保存。",
+    "攻略内容同步到 1.7.0；安装包与免安装版均升级到 v1.7.0，覆盖安装保留个人记录。"
   ],
   "download": "https://gh-proxy.org/https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-setup.exe",
   "download_mirror": "https://gh-proxy.org/https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-setup.exe",

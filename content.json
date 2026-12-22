@@ -1,12 +1,12 @@
 {
-  "contentVersion": "1.6.0",
+  "contentVersion": "1.7.0",
   "date": "2026-12-22",
   "notes": [
-    "攻略内容同步到 v1.6.0：更新日志加入深渊双队与养成模拟模块说明。",
-    "角色、配队、奇波、活动与兑换码数据与 v1.5.0 一致；深渊双队功能需安装 v1.6.0 程序。"
+    "攻略内容同步到 v1.7.0：更新日志加入方案分享卡片模块说明。",
+    "角色、配队、奇波、活动与兑换码数据与 v1.6.0 一致；分享卡片功能需安装 v1.7.0 程序。"
   ],
-  "size": 365111,
-  "sha256": "72c4e7fa969a22371e0842123e008ea31c99a1413f3c167648300dc7b5d4c617",
+  "size": 365818,
+  "sha256": "4d0158e19f4d571c26facc61f4917bfed08d617351a880a45c6a6848cc88b261",
   "download": "https://gh-proxy.org/https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/content/guide.json",
   "download_mirror": "https://gh-proxy.org/https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/content/guide.json",
   "download_github": "https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/content/guide.json"
