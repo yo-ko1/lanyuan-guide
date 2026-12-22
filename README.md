@@ -1,7 +1,9 @@
 # 蓝原攻略助手 · 蓝色星原：旅谣
 
 一个可以离线使用的《蓝色星原：旅谣》Windows 桌面攻略工具，同时支持手机浏览器访问。  
-当前版本 **v1.2.2**，数据基线 **公测 1.0 · 2026-12-22 联网补充版**（当期源千代观测 UP，12-17 起，截止时间以游戏内公告为准）。
+当前版本 **v1.2.3**，数据基线 **公测 1.0 · 2026-12-22 联网补充版**（当期源千代观测 UP，12-17 起，截止时间以游戏内公告为准）。
+
+v1.2.3 新增 **「相关攻略」模块**：侧栏新增独立页面，集中整理 44 个公开攻略来源，支持搜索与 13 类筛选；顶部「本期精选」同步 v1.2.2 的源千代、奇波对决、开荒路线与兑换码内容，并可一键直达站内对应模块；每个来源卡都提供原文跳转和对应站内页面入口。
 
 v1.2.2 联网补充 **攻略内容**：源千代补全 0+0 暴击过渡、1/2 弦质变与「源千代暴击续航队」（源千代 + 阿比 + 璐璐卡），预设配队扩到 8 套；奇波补全六维 / 因子 / 闪光规则，奇波对决补全 8 卡编队与入门阵容；开荒路线加入 15 级「摧锋」4 件套与黄羽阿尔比武器过渡、森彩灵蝶鞍具与探索度 2 级飞行；兑换码新增 LSXY1126 并标注全部奖励与有效期。
 
@@ -34,7 +36,7 @@ v1.1 新增 **「个人指导」**：填一份自己的角色池与目标档案�
 powershell -ExecutionPolicy Bypass -File tools\build_installer.ps1
 ```
 
-- 生成位置：`dist\蓝原攻略助手-v1.2.2-setup.exe`（约 30 MB，内置运行环境，对方不需要安装 Python）。
+- 生成位置：`dist\蓝原攻略助手-v1.2.3-setup.exe`（约 30 MB，内置运行环境，对方不需要安装 Python）。
 - 首次使用前需要安装 Inno Setup 6：`winget install --id JRSoftware.InnoSetup -e`（编译脚本会自动寻找 `ISCC.exe`）。
 - 安装包是标准 Windows 安装向导：欢迎 → 选择安装位置 → 勾选是否创建桌面快捷方式 → 安装 → 完成（可勾选立即启动）。
   - 默认安装到 `%LOCALAPPDATA%\Programs\蓝原攻略助手`，按当前用户安装，**不需要管理员权限**；也可以自行改到其他有写入权限的目录（不要选 `C:\Program Files` 这类普通用户不可写的目录，否则个人记录无法保存）。
@@ -54,7 +56,7 @@ powershell -ExecutionPolicy Bypass -File tools\build_installer.ps1
    powershell -ExecutionPolicy Bypass -File tools\build_share.ps1
    ```
 
-   也可以在程序目录打开 PowerShell 执行 `pwsh -File tools\build_share.ps1`。生成的分享包在 `dist\蓝原攻略助手-v1.2.2-免安装版.zip`。
+   也可以在程序目录打开 PowerShell 执行 `pwsh -File tools\build_share.ps1`。生成的分享包在 `dist\蓝原攻略助手-v1.2.3-免安装版.zip`。
 2. 把整个 zip 发给对方。对方**先解压整个文件夹**，再双击里面的 `蓝原攻略助手.exe` 即可；不要只单独发送 exe，也不要删掉 `runtime/`、`web/`、`assets/`、`data/guide.json`。
 3. 对方第一次打开如果弹出 Windows 防火墙提示，点「允许访问」（勾选专用网络）；手机同 Wi-Fi 访问的方法和上面一样。
 4. 分享包里有 `先看我-使用说明.txt`，对方照着做就行。个人记录只在自己电脑上，不会随包带过去；想再次分享时，把自己电脑上新生成的 `data/user_state.json`、`data/user_state.prev.json`、`data/edge_profiles/` 排除后再压缩，或者直接用脚本重新打一份干净的包。
@@ -91,6 +93,7 @@ powershell -ExecutionPolicy Bypass -File tools\build_installer.ps1
 | **家园** | 5 阶段建设路线、9 工种派驻、20+ 设施速查、**12 格牧场规划器**（自动填入 9 种双产物，自动保存并汇总产物）、订单与毕业参考。 |
 | **探索** | 星脉节点与区域点位、隐藏任务「试炼之石」、地图彩蛋、收集清单、外部地图工具链接。 |
 | **机制** | 常规 10 乘区、超限伤害公式、破韧与等级压制、属性克制、**超限伤害估算器**（实时计算）。 |
+| **相关攻略** | 44 个公开攻略来源聚合：本期精选、13 类筛选、关键词搜索、原文跳转，以及角色 / 配队 / 奇波 / 家园 / 探索 / 机制 / 数据页的站内直达。 |
 | **数据与设置** | 版本信息、**自动检查更新**（检查按钮、启动自动检查开关、更新说明与国内镜像/GitHub 下载入口）、本机/手机地址与复制、兑换码、数据来源、导出备份 JSON、导入备份、清空本地记录。 |
 
 小技巧：
@@ -193,7 +196,7 @@ powershell -ExecutionPolicy Bypass -File tools\build_installer.ps1
 
 分享版目录：保留 `蓝原攻略助手.exe`、`启动（备用）.bat`、`app.py`、`README.md`、`先看我-使用说明.txt`、`runtime/`、`web/`、`assets/`、`data/guide.json` 即可；`tools/`、`dist/` 不需要发给别人。
 
-- 页面路由全部是 `#/xxx`：`#/overview`、`#/coach`、`#/characters`、`#/teams`、`#/pets`、`#/home/ranch`、`#/explore`、`#/mechanics`、`#/data`。
+- 页面路由全部是 `#/xxx`：`#/overview`、`#/coach`、`#/characters`、`#/teams`、`#/pets`、`#/home/ranch`、`#/explore`、`#/mechanics`、`#/related`、`#/data`。
 - 新增按钮交互时，在 `pages.js` 写 `data-action="xxx"`，并在 `core.js` 的 `handleAction` 里加分支。
 - 重新编译启动器（需要 Windows 自带的 .NET Framework 4）：
 
@@ -211,7 +214,7 @@ powershell -ExecutionPolicy Bypass -File tools\build_installer.ps1
 分享版自带 `runtime\pythonw.exe`，正常不需要系统安装 Python；请确认解压时 `runtime` 文件夹和 `蓝原攻略助手.exe` 在同一个目录里，且没有只单独复制 exe。如果 `runtime` 被误删，可回退到本机 Python 3.10+（安装时勾选 `Add python.exe to PATH`），或把 `pythonw.exe` 的完整路径写入环境变量 `LANYUAN_PYTHON`，也可以直接双击 `启动（备用）.bat`。
 
 **Q：怎么分享给同学 / 朋友？对方需要装 Python 吗？**  
-不需要。两种方式任选：① 运行 `tools\build_share.ps1` 生成免安装 zip；② 运行 `tools\build_installer.ps1` 生成正式安装包 `dist\蓝原攻略助手-v1.2.2-setup.exe`，对方双击后按向导下一步下一步安装，自动创建开始菜单/桌面快捷方式，并可在开始菜单或系统设置里卸载。不要把本机的 `data\user_state.json` 发给别人；两个打包脚本都会自动排除个人档案、日志和 Edge 缓存。对方只需要 Windows 10/11 和 Edge。
+不需要。两种方式任选：① 运行 `tools\build_share.ps1` 生成免安装 zip；② 运行 `tools\build_installer.ps1` 生成正式安装包 `dist\蓝原攻略助手-v1.2.3-setup.exe`，对方双击后按向导下一步下一步安装，自动创建开始菜单/桌面快捷方式，并可在开始菜单或系统设置里卸载。不要把本机的 `data\user_state.json` 发给别人；两个打包脚本都会自动排除个人档案、日志和 Edge 缓存。对方只需要 Windows 10/11 和 Edge。
 
 **Q：工具会自己联网吗？怎么检查新版本？**  
 只会在启动后约 1 秒后台请求一次公开的 `latest.json`（也可以手动点「数据与设置 → 检查更新」，或在同一处关闭「启动时自动检查」）。请求只有普通 GET，3.2 秒超时，断网或失败会静默跳过，不影响离线使用。更新清单依次尝试 gh-proxy.org 国内镜像、GitHub raw、jsDelivr 和 Fastly jsDelivr。发现新版本只在总览顶部轻量提示，并在数据页给出更新说明和下载按钮；不会自动下载、不会自动安装，也不会发送你的个人档案、收藏、笔记或设备信息。
@@ -243,6 +246,12 @@ powershell -ExecutionPolicy Bypass -File tools\build_installer.ps1
 ---
 
 ## 六、更新日志
+
+### v1.2.3（2026-12-22）· 相关攻略模块
+
+- 侧栏新增「相关攻略」页：集中整理全部 44 个公开攻略来源，支持按标题 / 站点 / 分类搜索与 13 个分类筛选。
+- 顶部「本期精选」与 v1.2.2 联网补充同步：源千代 0+0 暴击过渡、源千代暴击续航队、奇波对决 8 卡编队、15 级开荒路线、14 个兑换码，可一键直达站内角色、配队、机制、探索与数据页。
+- 每个来源卡片提供「打开原文」与「站内：角色 / 配队 / 奇波 / 家园 / 探索 / 机制 / 总览 / 数据与设置」对应模块入口，电脑和手机端均可使用。
 
 ### v1.2.2（2026-12-22）· 联网补充攻略
 
