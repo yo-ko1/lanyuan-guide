@@ -1,10 +1,10 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "date": "2026-12-22",
   "notes": [
-    "新增「活动日历与提醒」：月历展示卡池、版本活动、网页活动与福利到期日，活动卡片带倒计时、时间进度条与关键提示。",
-    "支持一键订阅活动提醒（结束前 3 天 / 24 小时 / 2 小时在总览提示，可选浏览器桌面通知），也可添加个人倒计时提醒；活动数据随攻略内容热更新。",
-    "内置本期活动：胧月绮影（源千代 UP）与祖灵战歌均至 2027-01-05 03:59，奇波营地大作战与渠道兑换码至 2026-12-31 23:59。"
+    "新增「深渊双队与养成模拟」：一队 / 二队选择后自动检查重复角色，一键换替补或换队，汇总职能与元素覆盖并给出 0-100 综合就绪度。",
+    "养成模拟：为两队 6 名角色调整等级、武器、技能、灵子投入，支持开荒期 / 成长期 / 毕业期基准一键填入，实时显示养成度、短板与角色养成优先度。",
+    "支持交换两队与复制完整方案；模拟配置自动保存并随备份导出导入，攻略内容同步到 1.6.0。"
   ],
   "download": "https://gh-proxy.org/https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-setup.exe",
   "download_mirror": "https://gh-proxy.org/https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-setup.exe",
