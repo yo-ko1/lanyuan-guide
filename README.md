@@ -3,9 +3,9 @@
 一个可以离线使用的《蓝色星原：旅谣》Windows 桌面攻略工具，同时支持手机浏览器访问。  
 当前版本 **v1.2.1**，数据基线 **公测 1.0 · 2026-12-22**（当期源千代观测 UP，12-17 起，截止时间以游戏内公告为准）。
 
-v1.2.1 新增 **国内镜像下载源**：新版本安装包与免安装版优先提供 `gh-proxy.org` 国内镜像下载，同时保留 GitHub 原链接备用；更新清单也增加了国内镜像备用地址，解决直连 GitHub Release 下载过慢的问题。
+v1.2.1 新增 **国内镜像下载源**：新版本安装包与免安装版优先提供 `gh-proxy.org` 国内镜像下载，同时保留 GitHub 原链接备用；更新清单也优先通过 `gh-proxy.org` 国内镜像实时读取，解决直连 GitHub Release 下载过慢的问题。
 
-v1.2 新增 **自动检查更新**：启动后后台静默检查一次新版本（可在「数据与设置」关闭或手动检查）；发现新版本只在总览顶部轻量提示并提供下载入口，不自动下载/安装，也不上传任何个人记录。更新清单托管在公开仓库 `yo-ko1/lanyuan-guide`（jsDelivr + gh-proxy.org 国内镜像 + GitHub raw + Fastly 多源回退）。
+v1.2 新增 **自动检查更新**：启动后后台静默检查一次新版本（可在「数据与设置」关闭或手动检查）；发现新版本只在总览顶部轻量提示并提供下载入口，不自动下载/安装，也不上传任何个人记录。更新清单托管在公开仓库 `yo-ko1/lanyuan-guide`（gh-proxy.org 国内镜像 + GitHub raw + jsDelivr/Fastly 多源回退）。
 
 v1.1 新增 **「个人指导」**：填一份自己的角色池与目标档案，自动生成专属配队、养成顺序、抽卡建议、奇波/家园/探索路线与每日安排，可勾选行动清单并一键复制完整方案。
 
@@ -116,12 +116,12 @@ powershell -ExecutionPolicy Bypass -File tools\build_installer.ps1
 
 ### 0. 自动检查更新与发布机制
 
-- **客户端行为**：启动后约 1 秒后台检查一次公开清单（只发普通 GET 请求，3.2 秒超时；最多依次尝试 jsDelivr → gh-proxy.org 国内镜像 → GitHub raw → Fastly jsDelivr 四个源，断网或全部失败时静默按离线处理）。
+- **客户端行为**：启动后约 1 秒后台检查一次公开清单（只发普通 GET 请求，3.2 秒超时；最多依次尝试 gh-proxy.org 国内镜像 → GitHub raw → jsDelivr → Fastly jsDelivr 四个源，断网或全部失败时静默按离线处理）。
   - 「数据与设置 → 版本更新」可看到当前版本、`启动时自动检查` 开关与 `检查更新` 按钮；这个开关保存在浏览器本地，不影响个人记录。
   - 发现新版本时，只在总览顶部显示一条轻量提示（可点「更新说明」或「国内镜像下载」，也可点 ✕ 本次忽略该版本），并在数据页展示更新内容与安装包/免安装版下载入口。
   - 下载入口优先使用国内镜像 `gh-proxy.org`，同时提供 GitHub 安装包、GitHub 免安装版和发布页备用链接；只提示，**不会自动下载或安装**，也**不会上传**个人档案、收藏、笔记或任何设备信息。覆盖安装新版即可保留个人记录。
 - **更新清单托管**：公开仓库 `https://github.com/yo-ko1/lanyuan-guide`
-  - 清单地址：`https://cdn.jsdelivr.net/gh/yo-ko1/lanyuan-guide@main/latest.json`（备用：`https://gh-proxy.org/https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/latest.json`、`https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/latest.json`、`https://fastly.jsdelivr.net/gh/yo-ko1/lanyuan-guide@main/latest.json`）。
+  - 清单地址：`https://gh-proxy.org/https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/latest.json`（备用：`https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/latest.json`、`https://cdn.jsdelivr.net/gh/yo-ko1/lanyuan-guide@main/latest.json`、`https://fastly.jsdelivr.net/gh/yo-ko1/lanyuan-guide@main/latest.json`）；优先直读仓库 raw 的国内镜像，避免 CDN 分支缓存滞后。
   - 清单字段：`version / date / notes / download / download_mirror / download_github / download_page / portable / portable_mirror / portable_github / mirror_name`；下载地址指向该仓库 Releases 的最新同名资产 `lanyuan-guide-setup.exe`（安装包）与 `lanyuan-guide-portable.zip`（免安装版）。其中 `download / download_mirror` 与 `portable / portable_mirror` 指向 `gh-proxy.org` 国内镜像地址，`download_github / portable_github` 为 GitHub 原链接备用（这样 v1.2.0 旧客户端也能直接走国内镜像下载）。
 - **以后每次发版的流程**：
   1. 改内容 / 代码，同步提升版本号：`app.py` 的 `APP_VERSION`、`web/index.html` 品牌小数、攻略数据 `meta.version` 与 `changelog`（源脚本在开发工作区 `research/guide_content_world.py` → 运行 `research/build_guide.py` 重建 `data/guide.json`）。
@@ -212,7 +212,7 @@ powershell -ExecutionPolicy Bypass -File tools\build_installer.ps1
 不需要。两种方式任选：① 运行 `tools\build_share.ps1` 生成免安装 zip；② 运行 `tools\build_installer.ps1` 生成正式安装包 `dist\蓝原攻略助手-v1.2.1-setup.exe`，对方双击后按向导下一步下一步安装，自动创建开始菜单/桌面快捷方式，并可在开始菜单或系统设置里卸载。不要把本机的 `data\user_state.json` 发给别人；两个打包脚本都会自动排除个人档案、日志和 Edge 缓存。对方只需要 Windows 10/11 和 Edge。
 
 **Q：工具会自己联网吗？怎么检查新版本？**  
-只会在启动后约 1 秒后台请求一次公开的 `latest.json`（也可以手动点「数据与设置 → 检查更新」，或在同一处关闭「启动时自动检查」）。请求只有普通 GET，3.2 秒超时，断网或失败会静默跳过，不影响离线使用。更新清单依次尝试 jsDelivr、gh-proxy.org 国内镜像、GitHub raw 和 Fastly jsDelivr。发现新版本只在总览顶部轻量提示，并在数据页给出更新说明和下载按钮；不会自动下载、不会自动安装，也不会发送你的个人档案、收藏、笔记或设备信息。
+只会在启动后约 1 秒后台请求一次公开的 `latest.json`（也可以手动点「数据与设置 → 检查更新」，或在同一处关闭「启动时自动检查」）。请求只有普通 GET，3.2 秒超时，断网或失败会静默跳过，不影响离线使用。更新清单依次尝试 gh-proxy.org 国内镜像、GitHub raw、jsDelivr 和 Fastly jsDelivr。发现新版本只在总览顶部轻量提示，并在数据页给出更新说明和下载按钮；不会自动下载、不会自动安装，也不会发送你的个人档案、收藏、笔记或设备信息。
 
 **Q：发现新版本后怎么更新？下载慢怎么办？**  
 点提示里的「国内镜像下载」或到「数据与设置 → 版本更新」点击「国内镜像下载新版安装包」，下载后直接运行覆盖安装即可；个人记录保存在 `data/user_state.json`，覆盖安装和重装（卸载时选保留记录）都不会丢。国内镜像由 `gh-proxy.org` 提供加速，若镜像临时不可用，数据页保留了 GitHub 安装包、GitHub 免安装版和发布页作为备用链接。更新清单与安装包发布在公开仓库 `https://github.com/yo-ko1/lanyuan-guide`。
@@ -246,7 +246,7 @@ powershell -ExecutionPolicy Bypass -File tools\build_installer.ps1
 
 - 新增国内镜像下载源（`gh-proxy.org` 加速）：新版本安装包与免安装版都提供国内镜像入口，实测下载速度约 6–7 MB/s。
 - 总览新版提示与数据页优先使用国内镜像下载，同时保留 GitHub 安装包、GitHub 免安装版和发布页作为备用链接；可一键复制镜像下载链接。
-- 更新清单新增 `gh-proxy.org` 国内镜像备用源；清单字段扩展 `download_mirror / portable_mirror / mirror_name`（v1.2.0 旧版客户端也能直接走镜像下载）并补充 `download_github / portable_github` 原链接，旧版清单仍可兼容读取。
+- 更新清单优先通过 `gh-proxy.org` 国内镜像实时读取（避免 CDN 分支缓存滞后），字段扩展 `download_mirror / portable_mirror / mirror_name`（v1.2.0 旧版客户端也能直接走镜像下载）并补充 `download_github / portable_github` 原链接，旧版清单仍可兼容读取。
 - 仍然只读公开清单、只提示不自动下载安装、不上传个人记录。
 
 ### v1.2.0（2026-12-22）· 自动检查更新
