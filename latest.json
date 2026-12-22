@@ -4,12 +4,14 @@
   "notes": [
     "新增国内镜像下载源（gh-proxy.org 加速）：新版本安装包和免安装版都提供国内镜像入口，下载更快。",
     "总览新版提示与数据页优先使用国内镜像下载，同时保留 GitHub 安装包、GitHub 免安装版和发布页作为备用链接。",
-    "更新清单新增 gh-proxy.org 国内镜像备用源；仍然只读公开清单、只提示不自动下载安装、不上传你的个人记录。"
+    "更新清单新增 gh-proxy.org 国内镜像备用源，v1.2.0 旧版也能直接走镜像下载；仍然只提示不自动下载安装、不上传个人记录。"
   ],
-  "download": "https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-setup.exe",
+  "download": "https://gh-proxy.org/https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-setup.exe",
   "download_mirror": "https://gh-proxy.org/https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-setup.exe",
+  "download_github": "https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-setup.exe",
   "download_page": "https://github.com/yo-ko1/lanyuan-guide/releases/latest",
-  "portable": "https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-portable.zip",
+  "portable": "https://gh-proxy.org/https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-portable.zip",
   "portable_mirror": "https://gh-proxy.org/https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-portable.zip",
+  "portable_github": "https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-portable.zip",
   "mirror_name": "gh-proxy.org"
 }

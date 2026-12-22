@@ -122,12 +122,12 @@ powershell -ExecutionPolicy Bypass -File tools\build_installer.ps1
   - 下载入口优先使用国内镜像 `gh-proxy.org`，同时提供 GitHub 安装包、GitHub 免安装版和发布页备用链接；只提示，**不会自动下载或安装**，也**不会上传**个人档案、收藏、笔记或任何设备信息。覆盖安装新版即可保留个人记录。
 - **更新清单托管**：公开仓库 `https://github.com/yo-ko1/lanyuan-guide`
   - 清单地址：`https://cdn.jsdelivr.net/gh/yo-ko1/lanyuan-guide@main/latest.json`（备用：`https://gh-proxy.org/https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/latest.json`、`https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/latest.json`、`https://fastly.jsdelivr.net/gh/yo-ko1/lanyuan-guide@main/latest.json`）。
-  - 清单字段：`version / date / notes / download / download_mirror / download_page / portable / portable_mirror / mirror_name`；下载地址指向该仓库 Releases 的最新同名资产 `lanyuan-guide-setup.exe`（安装包）与 `lanyuan-guide-portable.zip`（免安装版），镜像字段为同一文件经 `gh-proxy.org` 加速后的地址。
+  - 清单字段：`version / date / notes / download / download_mirror / download_github / download_page / portable / portable_mirror / portable_github / mirror_name`；下载地址指向该仓库 Releases 的最新同名资产 `lanyuan-guide-setup.exe`（安装包）与 `lanyuan-guide-portable.zip`（免安装版）。其中 `download / download_mirror` 与 `portable / portable_mirror` 指向 `gh-proxy.org` 国内镜像地址，`download_github / portable_github` 为 GitHub 原链接备用（这样 v1.2.0 旧客户端也能直接走国内镜像下载）。
 - **以后每次发版的流程**：
   1. 改内容 / 代码，同步提升版本号：`app.py` 的 `APP_VERSION`、`web/index.html` 品牌小数、攻略数据 `meta.version` 与 `changelog`（源脚本在开发工作区 `research/guide_content_world.py` → 运行 `research/build_guide.py` 重建 `data/guide.json`）。
   2. 跑一遍端到端自测。
   3. 运行 `tools\build_share.ps1` 与 `tools\build_installer.ps1` 生成新版免安装 zip 与 setup.exe。
-  4. 把新安装包/免安装版上传到 GitHub 仓库的 Release（资产名固定为 `lanyuan-guide-setup.exe`、`lanyuan-guide-portable.zip`），并把仓库根目录 `latest.json` 的 `version / date / notes` 更新为新版；同时更新 `download_mirror / portable_mirror / mirror_name`（`https://gh-proxy.org/` 前缀 + 对应的 GitHub 稳定下载地址）。
+  4. 把新安装包/免安装版上传到 GitHub 仓库的 Release（资产名固定为 `lanyuan-guide-setup.exe`、`lanyuan-guide-portable.zip`），并把仓库根目录 `latest.json` 的 `version / date / notes` 更新为新版；同时更新 `download / download_mirror` 与 `portable / portable_mirror`（`https://gh-proxy.org/` 前缀 + 对应的 GitHub 稳定下载地址），以及 `download_github / portable_github`（GitHub 原链接）和 `mirror_name`。
   5. 已装旧版的用户下次启动就会在总览看到新版提示；直接下载并覆盖安装即可，`data/user_state.json` 会保留。
 - 本地测试更新链路时，可用环境变量 `LANYUAN_UPDATE_URLS` 临时指定清单地址（逗号分隔，仅本地调试用，普通用户无需设置）。
 
@@ -246,7 +246,7 @@ powershell -ExecutionPolicy Bypass -File tools\build_installer.ps1
 
 - 新增国内镜像下载源（`gh-proxy.org` 加速）：新版本安装包与免安装版都提供国内镜像入口，实测下载速度约 6–7 MB/s。
 - 总览新版提示与数据页优先使用国内镜像下载，同时保留 GitHub 安装包、GitHub 免安装版和发布页作为备用链接；可一键复制镜像下载链接。
-- 更新清单新增 `gh-proxy.org` 国内镜像备用源；清单字段扩展 `download_mirror / portable_mirror / mirror_name`，旧版清单仍可兼容读取。
+- 更新清单新增 `gh-proxy.org` 国内镜像备用源；清单字段扩展 `download_mirror / portable_mirror / mirror_name`（v1.2.0 旧版客户端也能直接走镜像下载）并补充 `download_github / portable_github` 原链接，旧版清单仍可兼容读取。
 - 仍然只读公开清单、只提示不自动下载安装、不上传个人记录。
 
 ### v1.2.0（2026-12-22）· 自动检查更新
