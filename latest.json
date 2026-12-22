@@ -1,10 +1,12 @@
 {
-  "version": "1.2.1",
+  "version": "1.2.2",
   "date": "2026-12-22",
   "notes": [
-    "新增国内镜像下载源（gh-proxy.org 加速）：新版本安装包和免安装版都提供国内镜像入口，下载更快。",
-    "总览新版提示与数据页优先使用国内镜像下载，同时保留 GitHub 安装包、GitHub 免安装版和发布页作为备用链接。",
-    "更新清单优先通过 gh-proxy.org 国内镜像实时读取（避免 CDN 缓存滞后），并保留 GitHub raw / jsDelivr 备用；v1.2.0 旧版也能直接走镜像下载；仍然只提示不自动下载安装、不上传个人记录。"
+    "联网补充攻略：源千代补全 0+0 暴击过渡、1/2 弦质变点与 40 级前过渡，并新增「源千代暴击续航队」（源千代 + 阿比 + 璐璐卡），预设配队扩到 8 套、个人指导同步支持。",
+    "奇波补全六维同名喂养、因子 8 槽与先天 / 彩词条规则、幻彩卡前不硬刷毕业奇波；奇波对决新增 8 卡编队模板、积分胜负规则与入门阵容。",
+    "开荒路线新增 15 级缇缇商店「摧锋」4 件套与黄羽阿尔比武器过渡、主线后森彩灵蝶鞍具与探索度 2 级飞行、卡级时同类奇波前 5 次捕捉给经验。",
+    "兑换码新增社区通用码 LSXY1126，14 个码标注奖励与有效期（渠道码至 12-31 23:59）；每日签到补充公测福利活动明细。",
+    "新增 9 个公开攻略来源（TapTap 源千代养成与暴击续航队、今日头条、18183 兑换码与福利、星原档案室活动页、奇波对决攻略）。"
   ],
   "download": "https://gh-proxy.org/https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-setup.exe",
   "download_mirror": "https://gh-proxy.org/https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-setup.exe",

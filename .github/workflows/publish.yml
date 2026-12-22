@@ -17,10 +17,10 @@ jobs:
       - name: Download packaged assets
         env:
           # 临时中转（qu.ax 直链，约 30 天有效；下载需浏览器 UA 与 Referer），过期后替换为新上传的中转地址
-          SETUP_ZIP_URL: https://qu.ax/x/5QelH.zip
-          SETUP_ZIP_REFERER: https://qu.ax/5QelH
-          PORTABLE_URL: https://qu.ax/x/tRvdt.zip
-          PORTABLE_REFERER: https://qu.ax/tRvdt
+          SETUP_ZIP_URL: https://qu.ax/x/yKOA5.zip
+          SETUP_ZIP_REFERER: https://qu.ax/yKOA5
+          PORTABLE_URL: https://qu.ax/x/bMfv5.zip
+          PORTABLE_REFERER: https://qu.ax/bMfv5
           DL_UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36
         run: |
           set -euo pipefail
