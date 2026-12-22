@@ -1,0 +1,13 @@
+{
+  "contentVersion": "1.3.0",
+  "date": "2026-12-22",
+  "notes": [
+    "攻略内容热更新 v1.3.0 初始内容：与程序 v1.3.0 内置攻略一致。",
+    "包含源千代暴击续航队、奇波对决 8 卡编队、15 级开荒路线与 14 个兑换码；后续纯内容更新只需递增 contentVersion。"
+  ],
+  "size": 358431,
+  "sha256": "a5937f420e48e5b7d7c2b0e2e117737f151d4e8eab7a2c46b4e32c7d1cc0d5ab",
+  "download": "https://gh-proxy.org/https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/content/guide.json",
+  "download_mirror": "https://gh-proxy.org/https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/content/guide.json",
+  "download_github": "https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/content/guide.json"
+}
