@@ -1,10 +1,51 @@
-name: workflow-scope-test
+name: publish-release
+
 on:
   workflow_dispatch:
   push:
     branches: [main]
+
+permissions:
+  contents: write
+
 jobs:
-  hello:
+  publish:
     runs-on: ubuntu-latest
     steps:
-      - run: echo workflow scope ok
+      - uses: actions/checkout@v4
+
+      - name: Download packaged assets
+        env:
+          SETUP_URL: https://aka.doubaocdn.com/s/UMVWPjVz1E
+          PORTABLE_URL: https://aka.doubaocdn.com/s/wl6d9s8SoJ
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          curl -fL --retry 4 --retry-delay 3 -o out/lanyuan-guide-setup.exe "$SETUP_URL"
+          curl -fL --retry 4 --retry-delay 3 -o out/lanyuan-guide-portable.zip "$PORTABLE_URL"
+          ls -lh out
+          test "$(stat -c%s out/lanyuan-guide-setup.exe)" -gt 20000000
+          test "$(stat -c%s out/lanyuan-guide-portable.zip)" -gt 20000000
+          unzip -tq out/lanyuan-guide-portable.zip | tail -2
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(python3 -c "import json;m=json.load(open('latest.json',encoding='utf-8'));print('v'+m['version'])")
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          m = json.loads(Path('latest.json').read_text(encoding='utf-8'))
+          lines = [f"蓝原攻略助手 v{m['version']}（{m.get('date','')}）", "", "## 更新内容"]
+          lines += [f"- {n}" for n in m.get('notes', [])]
+          lines += ["", "## 下载", "- 安装包：`lanyuan-guide-setup.exe`（Windows 10/11，覆盖安装保留个人记录）", "- 免安装版：`lanyuan-guide-portable.zip`（解压后双击 `蓝原攻略助手.exe`）", "", "本工具为非官方玩家攻略助手，请以游戏内实机为准。"]
+          Path('release_notes.md').write_text("\n".join(lines) + "\n", encoding='utf-8')
+          PY
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release edit "$tag" --title "蓝原攻略助手 $tag" --notes-file release_notes.md --latest
+          else
+            gh release create "$tag" --title "蓝原攻略助手 $tag" --notes-file release_notes.md --latest
+          fi
+          gh release upload "$tag" out/lanyuan-guide-setup.exe out/lanyuan-guide-portable.zip --clobber
