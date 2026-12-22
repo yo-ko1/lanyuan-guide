@@ -1,0 +1,12 @@
+{
+  "version": "1.2.0",
+  "date": "2026-12-22",
+  "notes": [
+    "「数据与设置」新增检查更新与启动时自动检查开关；有新版本时在总览顶部提示。",
+    "只提示，不自动下载或安装；下载新版安装包覆盖安装即可，个人记录会保留。",
+    "更新清单来自公开仓库（GitHub + jsDelivr 备用源），不会上传你的档案、收藏或记录。"
+  ],
+  "download": "https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-setup.exe",
+  "download_page": "https://github.com/yo-ko1/lanyuan-guide/releases/latest",
+  "portable": "https://github.com/yo-ko1/lanyuan-guide/releases/latest/download/lanyuan-guide-portable.zip"
+}
