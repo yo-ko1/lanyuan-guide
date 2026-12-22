@@ -16,13 +16,16 @@ jobs:
 
       - name: Download packaged assets
         env:
-          SETUP_URL: https://aka.doubaocdn.com/s/UMVWPjVz1E
-          PORTABLE_URL: https://aka.doubaocdn.com/s/wl6d9s8SoJ
+          SETUP_ZIP_URL: https://litter.catbox.moe/idyh0j.zip
+          PORTABLE_URL: https://litter.catbox.moe/0bxth8.zip
         run: |
           set -euo pipefail
           mkdir -p out
-          curl -fL --retry 4 --retry-delay 3 -o out/lanyuan-guide-setup.exe "$SETUP_URL"
-          curl -fL --retry 4 --retry-delay 3 -o out/lanyuan-guide-portable.zip "$PORTABLE_URL"
+          curl -fL --retry 3 --retry-delay 3 --max-time 240 -o out/lanyuan-guide-portable.zip "$PORTABLE_URL"
+          curl -fL --retry 3 --retry-delay 3 --max-time 240 -o out/setup-wrap.zip "$SETUP_ZIP_URL"
+          unzip -q out/setup-wrap.zip -d out/setup
+          mv out/setup/lanyuan-guide-setup.exe out/lanyuan-guide-setup.exe
+          rm -rf out/setup out/setup-wrap.zip
           ls -lh out
           test "$(stat -c%s out/lanyuan-guide-setup.exe)" -gt 20000000
           test "$(stat -c%s out/lanyuan-guide-portable.zip)" -gt 20000000
