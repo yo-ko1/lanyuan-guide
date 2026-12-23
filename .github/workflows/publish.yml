@@ -19,9 +19,9 @@ jobs:
 
       - name: Sync guide content snapshot
         env:
-          GUIDE_ZIP_URL: https://qu.ax/x/sdGCE.zip
-          GUIDE_ZIP_REFERER: https://qu.ax/sdGCE
-          GUIDE_SHA256: b45a12eec43c3e3ac19d2a525dfc1b2de1c0260d87cb8fad75a6c5295d7b839e
+          GUIDE_ZIP_URL: https://qu.ax/x/1tude.zip
+          GUIDE_ZIP_REFERER: https://qu.ax/1tude
+          GUIDE_SHA256: fd0c842fc88cebc112bb0b6b0c91a5f57dcb92c111698b4aeec17fda089d1619
           DL_UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36
         run: |
           set -euo pipefail
@@ -47,10 +47,10 @@ jobs:
       - name: Download packaged assets
         env:
           # 临时中转（qu.ax 直链，约 30 天有效；下载需浏览器 UA 与 Referer），过期后替换为新上传的中转地址
-          SETUP_ZIP_URL: https://qu.ax/x/yC8Fq.zip
-          SETUP_ZIP_REFERER: https://qu.ax/yC8Fq
-          PORTABLE_URL: https://qu.ax/x/tXFGU.zip
-          PORTABLE_REFERER: https://qu.ax/tXFGU
+          SETUP_ZIP_URL: https://qu.ax/x/nevHn.zip
+          SETUP_ZIP_REFERER: https://qu.ax/nevHn
+          PORTABLE_URL: https://qu.ax/x/CkdmN.zip
+          PORTABLE_REFERER: https://qu.ax/CkdmN
           DL_UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36
         run: |
           set -euo pipefail
