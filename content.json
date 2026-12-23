@@ -1,12 +1,12 @@
 {
-  "contentVersion": "1.11.0",
+  "contentVersion": "1.12.0",
   "date": "2026-12-23",
   "notes": [
-    "攻略数据同步到 v1.11.0：新增星图 data.json 个人数据全量导入说明与 v1.11.0 更新日志；全量导入与自动填充需安装 v1.11.0 程序。",
+    "攻略数据同步到 v1.12.0：新增「青空星旅」界面焕新与配队卡片修复说明及 v1.12.0 更新日志；界面换肤需安装 v1.12.0 程序。",
     "本次攻略内容仍包含 147 件装备、80 个灵子、131 个技能图标与 23 张角色完整立绘的离线图片对照，联网只检查版本与攻略更新。"
   ],
-  "size": 511128,
-  "sha256": "fd0c842fc88cebc112bb0b6b0c91a5f57dcb92c111698b4aeec17fda089d1619",
+  "size": 512307,
+  "sha256": "2aeb827a47fd0a99a609cb4dbafaff2630eb46f28fa7f1cc31c5e59cd72a88aa",
   "download": "https://gh-proxy.org/https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/content/guide.json",
   "download_mirror": "https://gh-proxy.org/https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/content/guide.json",
   "download_github": "https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/content/guide.json"
