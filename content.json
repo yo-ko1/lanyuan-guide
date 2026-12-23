@@ -1,12 +1,12 @@
 {
-  "contentVersion": "1.9.0",
+  "contentVersion": "1.10.0",
   "date": "2026-12-23",
   "notes": [
-    "攻略数据同步到 v1.9.0：角色详情页配装、技能、星原档案室推荐与装备 / 灵子图鉴均已补齐游戏内图片对照；图文展示需安装 v1.9.0 程序。",
-    "147 件装备、80 个灵子、131 个技能图标与 23 张角色完整立绘随 v1.9.0 安装包离线内置，联网只检查版本与攻略更新。"
+    "攻略数据同步到 v1.10.0：抽卡规划页新增星图 data.json 导入说明与最新 v1.10.0 更新日志；抽卡记录导入功能需安装 v1.10.0 程序。",
+    "本次攻略内容仍包含 147 件装备、80 个灵子、131 个技能图标与 23 张角色完整立绘的离线图片对照，联网只检查版本与攻略更新。"
   ],
-  "size": 509303,
-  "sha256": "9089dedad5e4e30659f5b244c273bdd73481e0ea383ac33e1695b887f39853c1",
+  "size": 510082,
+  "sha256": "b45a12eec43c3e3ac19d2a525dfc1b2de1c0260d87cb8fad75a6c5295d7b839e",
   "download": "https://gh-proxy.org/https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/content/guide.json",
   "download_mirror": "https://gh-proxy.org/https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/content/guide.json",
   "download_github": "https://raw.githubusercontent.com/yo-ko1/lanyuan-guide/main/content/guide.json"
